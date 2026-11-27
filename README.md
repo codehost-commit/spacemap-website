@@ -5,11 +5,9 @@
 **Real-time, browser-based satellite intelligence.**
 Live 3D globe · SGP4 propagation for the full public catalog · time controls · conjunction analysis · first-person satellite POV — all 100% in the browser, no backend required.
 
-[![Deploy to Pages](https://github.com/YOUR-USERNAME/SpaceMap/actions/workflows/deploy.yml/badge.svg)](https://github.com/YOUR-USERNAME/SpaceMap/actions/workflows/deploy.yml)
+[![Deploy to Pages](https://github.com/codehost-commit/spacemap-website/actions/workflows/deploy.yml/badge.svg)](https://github.com/codehost-commit/spacemap-website/actions/workflows/deploy.yml)
 
-### 🌍 [Open the live demo →](https://YOUR-USERNAME.github.io/SpaceMap/)
-
-_(replace `YOUR-USERNAME` with your GitHub username after the first deploy)_
+### 🌍 [Open the live site →](https://spacemap.earth/)
 
 </div>
 
@@ -85,13 +83,15 @@ spacemap/
 ## Local development
 
 ```bash
-git clone https://github.com/<you>/SpaceMap.git
-cd SpaceMap
+git clone https://github.com/codehost-commit/spacemap-website.git
+cd spacemap-website
 npm install
 npm run dev            # backend :4000, frontend :5173
 ```
 
 Open <http://localhost:5173>. In dev the Vite proxy forwards `/api` and `/ws` to the backend; the frontend prefers the backend for its warm-started TLE cache. Without the backend, it falls back to CelesTrak directly.
+
+The optional `VITE_CESIUM_ION_TOKEN` for local terrain is read from an ignored `.env.local` file. A fresh checkout works without it using the ellipsoid fallback. The GitHub Pages workflow uses the repository's existing `VITE_CESIUM_ION_TOKEN` Actions secret, so the old Mac copy of `.env.local` is not needed for deployment. Do not commit the token.
 
 ### Individual workspace commands
 
@@ -108,7 +108,7 @@ npm run smoke -w backend # offline propagator sanity check (bundled ISS TLE)
 Same as CI, if you want to test locally:
 
 ```bash
-VITE_BASE_URL=/SpaceMap/ npm run build -w frontend
+VITE_BASE_URL=/ npm run build -w frontend
 # frontend/dist/ is now Pages-ready
 ```
 
